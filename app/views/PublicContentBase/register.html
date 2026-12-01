@@ -2,45 +2,7 @@
 #{set title:'Register' /}
 
 #{set 'moreScripts'}
-    <script>
-    $(document).ready(function(){
-
-        $('#register-submit').click(function(){
-            result = validateForm();
-
-            if (result == true){
-                $('#form').submit();
-            }
-        });
-
-        function validateForm() {
-            var username = document.forms["reg-form"]["username"].value;
-            if (username == "") {
-                alert("Name must be filled out");
-                return false;
-            }
-
-            var password = document.forms["reg-form"]["password"].value;
-            if (password == "") {
-                alert("Both passwords must be filled out");
-                return false;
-            }
-
-            var password2 = document.forms["reg-form"]["passwordCheck"].value;
-            if (password2 == "") {
-                alert("Both passwords must be filled out");
-                return false;
-            }
-
-            if (password != password2) {
-                alert("Both passwords should be the same");
-                return false;
-            }
-
-            return true;
-        }
-    });
-    </script>
+    <script src="@{'/public/javascripts/register.js'}"></script>
 #{/set}
 
 #{form @processRegister(), id:'form', name:'reg-form'}
